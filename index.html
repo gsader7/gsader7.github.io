@@ -70,7 +70,7 @@ body.at-hero .brand{opacity:0;pointer-events:none}
 .nav a:hover,.nav a[aria-current="true"]{background-size:100% 2px;color:#fff}
 .nav a{white-space:nowrap}
 @media (max-width:900px){.nav a .lg{display:none}}
-@media (max-width:700px){.nav a[href="#honor-society"]{display:none}}
+@media (max-width:700px){.nav a[href="#leadership"]{display:none}}
 @media (max-width:560px){.nav a.opt{display:none}.nav{gap:13px}.nav a{font-size:.9rem}.brand{font-size:.95rem}}
 
 /* hero */
@@ -78,7 +78,7 @@ body.at-hero .brand{opacity:0;pointer-events:none}
 .h-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4.5vw,76px);align-items:stretch}
 .h-id{display:flex;flex-direction:column}
 .h-name{font-family:var(--display);font-stretch:125%;font-weight:840;font-size:clamp(3rem,7.4vw,7.2rem);line-height:.88;letter-spacing:-.04em;margin:0;text-transform:uppercase}
-.h-lead{margin-top:clamp(16px,2vw,26px);font-size:clamp(1.12rem,1.55vw,1.42rem);line-height:1.3;color:var(--ink);font-weight:600;letter-spacing:-.01em;max-width:34ch;text-wrap:balance}
+.h-lead{margin-top:clamp(16px,2vw,26px);font-size:clamp(1.12rem,1.55vw,1.42rem);line-height:1.3;color:var(--ink);font-weight:600;letter-spacing:-.01em;max-width:46ch;text-wrap:balance}
 .h-res{margin-top:auto;padding-top:clamp(28px,5vh,56px);display:flex;flex-direction:column}
 .h-res a{position:relative;display:block;padding:14px 0 15px;text-decoration:none;border-top:1px solid var(--line)}
 .h-res a:last-child{border-bottom:1px solid var(--line)}
@@ -169,7 +169,7 @@ dl{margin:0}
 .plate-media.duo{display:grid;grid-template-columns:.62fr 1fr;gap:0}
 .plate-media.duo video{width:100%;height:100%;object-fit:cover}
 .plate-media.duo img{width:100%;height:100%;object-fit:cover}
-.plate-media::after{content:"Open case study";position:absolute;left:16px;bottom:14px;padding:7px 14px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:.82rem;font-weight:600;transition:background-color .25s,padding .25s}
+.plate-media::after{content:"See the full project";position:absolute;left:16px;bottom:14px;padding:7px 14px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:.82rem;font-weight:600;transition:background-color .25s,padding .25s}
 .plate-media:hover::after,.plate-media:focus-visible::after{background:var(--cobalt);padding-inline:20px}
 .plate-media{transition:box-shadow .35s,translate .35s cubic-bezier(.2,.7,.2,1)}
 .plate-media:hover{translate:0 -4px;box-shadow:0 26px 50px -30px rgba(16,20,28,.45)}
@@ -182,8 +182,9 @@ dl{margin:0}
 .figs dt{font-stretch:88%;font-weight:520;color:var(--steel);font-size:.84rem;line-height:1.3;order:2;margin-top:4px}
 .figs div{display:flex;flex-direction:column;max-width:17ch}
 .figs dd{margin:0;font-family:var(--display);font-stretch:118%;font-weight:760;font-size:clamp(1.05rem,1.5vw,1.35rem);letter-spacing:-.015em;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.more{display:inline-block;margin-top:24px;font-weight:650;text-decoration:none;border-bottom:1.5px solid var(--ink);padding-bottom:2px;transition:color .2s,border-color .2s}
-.more:hover{color:var(--cobalt);border-color:var(--cobalt)}
+.more{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-weight:650;text-decoration:none;background:var(--ink);color:var(--paper);padding:11px 20px;border-radius:999px;transition:background-color .2s}
+.more::after{content:"";width:7px;height:7px;border-top:2px solid currentColor;border-right:2px solid currentColor;rotate:45deg;margin-left:2px}
+.more:hover,.more:focus-visible{background:var(--cobalt)}
 @media (max-width:900px){
   .plate{grid-template-columns:1fr}
   .plate-media,.plate:nth-child(even) .plate-media{grid-column:1;order:0}
@@ -413,8 +414,8 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
     <a class="brand" href="#home">Ghady Sader</a>
     <nav class="nav" aria-label="Main">
       <a href="#work">Work</a>
-      <a href="#experience" class="opt">Experience</a>
-      <a href="#honor-society" class="opt">Honor Society</a>
+      <a href="#experience" class="opt">Internships</a>
+      <a href="#leadership" class="opt">Leadership</a>
       <a href="#about">Education<span class="lg"> and skills</span></a>
       <a href="#contact">Contact</a>
       <a href="Ghady_Sader_Resume.pdf" target="_blank" rel="noopener">Resume</a>
@@ -428,25 +429,21 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
     <div class="h-grid">
       <div class="h-id">
         <h1 class="h-name" id="name">Ghady<br>Sader</h1>
-        <p class="h-lead">Mechanical engineering, UC Berkeley and the American University of Beirut</p>
-        <p class="h-about">I design and build machines, and most of the ones on this page were built to compete. I interned at <a href="#experience">VMT GmbH (Herrenknecht Group)</a> in Germany on navigation systems for tunnel boring machines, and with the <a href="#born-global">Born Global Foundation</a> (based in Portland, Maine) on coatings for solar panels. I also founded the <a href="#honor-society">AUB Honor Society</a>, which has 1,877 members and is the largest student society in AUB's history.</p>
+        <p class="h-lead">Mechanical Engineering student, UC Berkeley and the American University of Beirut</p>
+        <p class="h-about">I am a mechanical engineering student who designs and builds machines, and most of the ones on this page were built to compete. I interned at <a href="#experience">VMT GmbH (Herrenknecht Group)</a> in Germany on navigation systems for tunnel boring machines, and with the <a href="#born-global">Born Global Foundation</a> (based in Portland, Maine) on coatings for solar panels. I also founded the <a href="#honor-society">AUB Honor Society</a>, which has 1,877 members and is the largest student society in AUB's history.</p>
       </div>
       <figure class="h-photo"><img src="media/headshot-top.webp" alt="Portrait of Ghady Sader" width="720" height="900"></figure>
     </div>
     <div class="aw" id="awards">
-      <h2 class="aw-h">Awards</h2>
+      <h2 class="aw-h">Engineering and academic awards</h2>
       <nav class="podium" aria-label="Engineering competition results">
         <a href="#bending-tester"><b>Best Project Award</b><span>3-Point Bending Test Machine, rank 1</span></a>
-        <a href="#fea-pipe"><b>1st place</b><span>FEA Structural Optimization Competition</span></a>
-        <a href="#micro-car"><b>2nd place</b><span>Micro-Car Competition</span></a>
+        <a href="#fea-pipe"><b>1st place</b><span>FEA Structural Optimization Competition, 1st of 21 teams</span></a>
+        <a href="#micro-car"><b>2nd place</b><span>Micro-Car Competition, 2nd of 25 teams</span></a>
       </nav>
       <ul class="aw-list">
         <li class="key"><b>Full Merit Scholarship</b><span>1 of 10 awarded among 6,400+ applicants to the American University of Beirut in 2024</span></li>
         <li class="key"><b>Dean's Honor List</b><span>Every semester since enrollment, GPA above 4.0</span></li>
-        <li><b>Diplomatic Commendation Award</b><span>Harvard Model United Nations 2024, among 4,000+ delegates</span></li>
-        <li><b>Secretary General Award, first prize</b><span>GC LAU Model United Nations 2023, among 1,000+ delegates</span></li>
-        <li><b>Valedictorian, Highest Distinction</b><span>First in the class of 2024, Jesus and Mary School</span></li>
-        <li><b>Multidisciplinary project competition winner</b><span>High school, with a functional Hyperloop prototype, 2023</span></li>
       </ul>
     </div>
   </section>
@@ -480,14 +477,14 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
             <div><dd>Rank 1</dd><dt>among AUB mechanical engineering students</dt></div>
             <div><dd>Python</dd><dt>motor control and live data</dt></div>
           </dl>
-          <a class="more" href="#bending-tester">Read the case study</a>
+          <a class="more" href="#bending-tester">See the full project</a>
         </div>
       </article>
 
       <article class="plate">
         <a class="plate-media" href="#fea-pipe" data-go="fea-pipe" aria-label="FEA-optimized steel pipe, 1st place, open case study"><span class="medal">1st place</span><img class="fit" src="media/pipe-stress.webp" alt="Von Mises stress plot of the final pipe design with its tapered web"></a>
         <div class="plate-text">
-          <p class="rank"><b>1st place</b><span>FEA Structural Optimization Competition, ranked first among all AUB teams</span></p>
+          <p class="rank"><b>1st place</b><span>FEA Structural Optimization Competition, 1st of 21 teams of four students</span></p>
           <h3><a href="#fea-pipe">FEA-optimized steel pipe</a></h3>
           <p>A thin-walled cantilever pipe that had to be light, stiff and lightly stressed at once. Forty-nine simulation runs turned a sagging rectangular duct into the winning design.</p>
           <dl class="figs">
@@ -495,7 +492,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
             <div><dd>−90%</dd><dt>outlet deflection</dt></div>
             <div><dd>−85%</dd><dt>peak stress</dt></div>
           </dl>
-          <a class="more" href="#fea-pipe">Read the case study</a>
+          <a class="more" href="#fea-pipe">See the full project</a>
         </div>
       </article>
 
@@ -503,10 +500,10 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
         <a class="plate-media" href="#micro-car" data-go="micro-car" aria-label="Off-road micro-car, 2nd place, open case study">
           <span class="medal">2nd place</span>
           <img class="fit" style="inset:6% 27% 6% 2%;width:71%;height:88%" src="media/car-front.webp" alt="The four-wheel-drive micro-car with its motor, battery and off-road tires" loading="lazy">
-          <video class="inset" data-auto muted loop playsinline preload="metadata" poster="media/car-ramp-poster.webp" src="media/car-ramp.mp4"></video>
+          <video class="inset" data-auto muted loop playsinline preload="none" poster="media/car-ramp-poster.webp" src="media/car-ramp.mp4"></video>
         </a>
         <div class="plate-text">
-          <p class="rank"><b>2nd place</b><span>Micro-Car Competition, among AUB mechanical engineering teams</span></p>
+          <p class="rank"><b>2nd place</b><span>Micro-Car Competition, 2nd of 25 teams of four to five students</span></p>
           <h3><a href="#micro-car">Off-road micro-car</a></h3>
           <p>A four-wheel-drive car driven by a single motor through two belts. I led the design and manufacturing with a team of four for a contest of a sprint, an obstacle course, a 30° ramp climb and a tug of war.</p>
           <dl class="figs">
@@ -514,7 +511,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
             <div><dd>3:1</dd><dt>belt reduction</dt></div>
             <div><dd>4 events</dd><dt>sprint, obstacles, ramp, tug of war</dt></div>
           </dl>
-          <a class="more" href="#micro-car">Read the case study</a>
+          <a class="more" href="#micro-car">See the full project</a>
         </div>
       </article>
 
@@ -529,7 +526,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
             <div><dd>20,000</dd><dt>Monte Carlo trials on the concept choice</dt></div>
             <div><dd>1.74 → 2.66</dd><dt>shaft fatigue safety factor</dt></div>
           </dl>
-          <a class="more" href="#corexy-printer">Read the case study</a>
+          <a class="more" href="#corexy-printer">See the full project</a>
         </div>
       </article>
 
@@ -544,7 +541,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
             <div><dd>445 × 244 mm</dd><dt>inside a 450 × 250 mm limit</dt></div>
             <div><dd>6</dd><dt>independently driven wheels</dt></div>
           </dl>
-          <a class="more" href="#dump-truck">Read the case study</a>
+          <a class="more" href="#dump-truck">See the full project</a>
         </div>
       </article>
 
@@ -580,8 +577,8 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
 
   <section class="sec wrap" id="experience">
     <div class="sec-head">
-      <h2>Experience</h2>
-      <p class="note">Industry, research and leadership</p>
+      <h2>Internships</h2>
+      <p class="note">Industry and research</p>
     </div>
     <div class="rows">
       <div class="row">
@@ -610,7 +607,14 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
       </div>
     </div>
 
-    <div id="honor-society" style="margin-top:clamp(56px,9vw,120px);scroll-margin-top:90px">
+  </section>
+
+  <section class="sec wrap" id="leadership">
+    <div class="sec-head">
+      <h2>Leadership</h2>
+      <p class="note">Student society and Model UN</p>
+    </div>
+    <div id="honor-society" style="scroll-margin-top:90px">
       <p class="lead-say">I founded the largest student society in the history of AUB: <b class="num">1,877</b> scholars.</p>
       <div class="hs">
         <figure class="big"><button class="shot photo" data-zoom><img src="media/hs-hall.webp" alt="Ghady Sader at the lectern addressing a full auditorium, seen from the back rows" loading="lazy"></button><figcaption class="note">Addressing a full hall of Honor Society members</figcaption></figure>
@@ -637,7 +641,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
             <figure class="mini"><button class="shot photo tall" data-zoom><img src="media/mun-harvard.webp" alt="Ghady Sader in a suit holding his Harvard Model United Nations Diplomatic Commendation certificate" loading="lazy"></button><figcaption class="note">Diplomatic Commendation, Harvard MUN 2024</figcaption></figure></div>
           <ul>
             <li>Chaired the General Assembly Sixth Committee at AUBMUNC 2026 on liability for AI in decision-making systems.</li>
-            <li>Diplomatic Commendation at Harvard MUN 2024, among 4,000+ delegates. First place at LAUMUN 2023, among 1,000+.</li>
+            <li>Diplomatic Commendation Award at Harvard MUN 2024, among 4,000+ delegates. Secretary General Award, first prize, at GC LAU MUN 2023, among 1,000+.</li>
             <li>Later trained 16 students in public speaking, policy writing, research and UN rules of procedure.</li>
           </ul>
         </div>
@@ -654,7 +658,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
       <div class="about-text">
         <dl class="facts">
           <div><dt>Degree</dt><dd>Bachelor of Engineering in Mechanical Engineering, UC Berkeley and AUB, August 2024 to June 2028</dd></div>
-          <div><dt>Academic record</dt><dd>GPA above 4.0 of 4.0. Dean's Honor List every semester since enrollment.</dd></div>
+          <div><dt>Academic record</dt><dd>GPA above 4.0 of 4.0. Dean's Honor List every semester since enrollment. Full Merit Scholarship, 1 of 10 awarded among 6,400+ applicants to AUB in 2024.</dd></div>
           <div><dt>CAD and simulation</dt><dd>SolidWorks (Simulation, Motion), ANSYS (structural and thermal FEA), Fusion 360</dd></div>
           <div><dt>Programming and analysis</dt><dd>MATLAB, Simulink, Python, LabVIEW, Arduino</dd></div>
           <div><dt>Manufacturing</dt><dd>Lathe, milling, 3D printing (FDM), sheet metal forming, casting, soldering, mechanical assembly</dd></div>
@@ -685,7 +689,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
 <article class="case" id="fea-pipe" data-case>
   <div class="wrap">
     <a class="back" href="#work">All work</a>
-    <p class="rank"><b>1st place</b><span>FEA Structural Optimization Competition, among all AUB teams</span></p>
+    <p class="rank"><b>1st place</b><span>FEA Structural Optimization Competition, 1st of 21 teams of four students</span></p>
     <h1 class="case-title">FEA-optimized steel pipe</h1>
     <p class="case-lead">A 1 mm galvanized-steel pipe, cantilevered from a wall and full of water, redesigned over 49 simulation runs until it ranked first among all AUB teams.</p>
     <dl class="meta">
@@ -890,7 +894,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
 <article class="case" id="micro-car" data-case>
   <div class="wrap">
     <a class="back" href="#work">All work</a>
-    <p class="rank"><b>2nd place</b><span>Micro-Car Competition, among AUB mechanical engineering teams</span></p>
+    <p class="rank"><b>2nd place</b><span>Micro-Car Competition, 2nd of 25 teams of four to five students</span></p>
     <h1 class="case-title">Off-road micro-car</h1>
     <p class="case-lead">A four-wheel-drive contest car that runs on one motor. It finished second among AUB mechanical engineering teams.</p>
     <dl class="meta">
