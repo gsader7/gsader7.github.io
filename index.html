@@ -268,7 +268,7 @@ dl{margin:0}
 
 
 /* podium strip in the hero */
-.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(22px,3.5vh,40px);border-top:1.5px solid var(--ink)}
+.podium{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(22px,3.5vh,40px);border-top:1.5px solid var(--ink)}
 .podium a{display:flex;flex-direction:column;gap:4px;padding:16px 18px 18px 0;text-decoration:none;border-bottom:1px solid var(--line);position:relative;transition:background-color .25s,padding-left .25s}
 .podium a + a{padding-left:18px;border-left:1px solid var(--line)}
 .podium a:hover{background:var(--mist);padding-left:18px}
@@ -279,6 +279,7 @@ dl{margin:0}
 .podium em::after{content:"";width:18px;height:1.5px;background:currentColor;transition:width .25s}
 .podium a:hover em{color:var(--cobalt)}
 .podium a:hover em::after{width:32px}
+@media (max-width:1100px){.podium{grid-template-columns:repeat(2,minmax(0,1fr))}.podium a:nth-child(3){padding-left:0;border-left:0}}
 @media (max-width:760px){.podium{grid-template-columns:1fr}.podium a + a{padding-left:0;border-left:0}}
 .try{display:inline-flex;align-items:center;gap:10px;font-weight:620;font-size:.9rem;margin-bottom:12px}
 .try i{width:9px;height:9px;border-radius:50%;background:var(--cobalt);box-shadow:0 0 0 0 rgba(22,56,216,.5);animation:ping 2s infinite}
@@ -439,6 +440,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
       <nav class="podium" aria-label="Engineering competition results">
         <a href="#bending-tester"><b>Best Project Award</b><span>3-Point Bending Test Machine, rank 1</span></a>
         <a href="#fea-pipe"><b>1st place</b><span>FEA Structural Optimization Competition, 1st of 21 teams</span></a>
+        <a href="#dump-truck"><b>1st place</b><span>RC Dump Truck Competition, 1st of 21 teams</span></a>
         <a href="#micro-car"><b>2nd place</b><span>Micro-Car Competition, 2nd of 25 teams</span></a>
       </nav>
       <ul class="aw-list">
@@ -458,7 +460,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
       <a href="#fea-pipe">FEA-optimized pipe <small>1st</small></a>
       <a href="#micro-car">Micro-car <small>2nd</small></a>
       <a href="#corexy-printer">CoreXY 3D printer</a>
-      <a href="#dump-truck">RC dump truck</a>
+      <a href="#dump-truck">RC dump truck <small>1st</small></a>
     </nav>
     <div class="plates">
 
@@ -531,14 +533,14 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
       </article>
 
       <article class="plate">
-        <a class="plate-media has-build" href="#dump-truck" data-go="dump-truck" aria-label="Remote-controlled dump truck, open case study"><img class="fit" src="media/truck-dump.webp" alt="CAD model of the six-wheel dump truck with its bed tipped" loading="lazy"><span class="build"><img src="media/truck-build-thumb.webp" alt="Photo of the truck being built: bed and cabinet on the chassis" loading="lazy"><span>The build so far</span></span></a>
+        <a class="plate-media" href="#dump-truck" data-go="dump-truck" aria-label="Six-wheel RC dump truck, 1st place, open case study"><span class="medal">1st place</span><img class="fill" src="media/truck-final.webp" alt="The finished six-wheel dump truck with its tipping bed and electronics cabinet" loading="lazy"></a>
         <div class="plate-text">
-          <span class="tag open">Being built, results in December 2026</span>
+          <p class="rank"><b>1st place</b><span>RC Dump Truck Competition, 1st of 21 teams of six students</span></p>
           <h3><a href="#dump-truck">Six-wheel RC dump truck</a></h3>
-          <p>A six-wheel, skid-steer truck that carries 2 kg, crosses 15 cm gaps and climbs a 45° ramp. Motors and dump-bed hinge sized by torque and center-of-gravity calculations in a parametric Fusion 360 model.</p>
+          <p>A six-wheel, skid-steer truck that carried a 2 kg load, tipped it and drove back in 12 seconds, and crossed every gap up to 15 cm. I led a team of six from a parametric Fusion 360 model to the finished truck.</p>
           <dl class="figs">
-            <div><dd>305</dd><dt>components in the CAD assembly</dt></div>
-            <div><dd>445 × 244 mm</dd><dt>inside a 450 × 250 mm limit</dt></div>
+            <div><dd>12 sec</dd><dt>to carry, tip and return the 2 kg load</dt></div>
+            <div><dd>15 cm</dd><dt>widest gap, crossed back and forth</dt></div>
             <div><dd>6</dd><dt>independently driven wheels</dt></div>
           </dl>
           <a class="more" href="#dump-truck">See the full project</a>
@@ -933,10 +935,12 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
 <article class="case" id="dump-truck" data-case>
   <div class="wrap">
     <a class="back" href="#work">All work</a>
+    <p class="rank"><b>1st place</b><span>RC Dump Truck Competition, 1st of 21 teams of six students</span></p>
     <h1 class="case-title">Six-wheel RC dump truck</h1>
-    <p class="case-lead">A six-wheel, skid-steer truck designed and manufactured to haul 2 kg, tip it onto a target, cross 15 cm gaps and climb a 45° ramp.</p>
+    <p class="case-lead">A six-wheel, skid-steer truck designed and manufactured to haul 2 kg, tip it onto a target and cross 15 cm gaps. It won first place among 21 teams.</p>
     <dl class="meta">
-      <div><dt>Status</dt><dd>Being built, results in December 2026</dd></div>
+      <div><dt>Result</dt><dd>1st place</dd></div>
+      <div><dt>Role</dt><dd>Team lead, team of 6</dd></div>
       <div><dt>Tools</dt><dd>Fusion 360</dd></div>
     </dl>
     <div class="stage" id="truck-stage">
@@ -964,6 +968,21 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
     </section>
 
     <section class="block">
+      <h3>Results</h3>
+      <div class="body">
+        <ul class="plain">
+          <li><b>1st place of 21 teams.</b></li>
+          <li><b>Payload run in 12 seconds.</b> The truck carried the 2 kg load forward, tipped it onto the target, turned and drove back.</li>
+          <li><b>Every gap crossed.</b> It crossed all the gaps, including the 15 cm one, several times back and forth.</li>
+        </ul>
+        <div class="vids" style="max-width:640px;align-items:start">
+          <figure><div class="vid"><video controls muted loop playsinline preload="metadata" style="aspect-ratio:auto" poster="media/truck-run-poster.webp" src="media/truck-run.mp4"></video></div><figcaption class="note">Payload run: carry, tip and return</figcaption></figure>
+          <figure><div class="vid"><video controls muted loop playsinline preload="metadata" style="aspect-ratio:auto" poster="media/truck-gaps-poster.webp" src="media/truck-gaps.mp4"></video></div><figcaption class="note">Crossing the gaps</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
       <h3>Design</h3>
       <div class="body">
         <ul class="plain">
@@ -976,13 +995,12 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
     </section>
 
     <section class="block">
-      <h3>Build so far</h3>
+      <h3>The finished truck</h3>
       <div class="body">
-        <p>The chassis, the six drive motors and the tipping bed are assembled. Finishing the wiring, fitting the wheels and testing come next.</p>
-        <figure style="margin-top:26px"><button class="shot photo wide" data-zoom><img src="media/truck-build-side.webp" alt="The tipping bed and electronics cabinet mounted on the truck's chassis" loading="lazy"></button><figcaption class="note">Tipping bed and electronics cabinet mounted on the chassis</figcaption></figure>
+        <figure style="margin-top:6px"><button class="shot photo" data-zoom><img style="aspect-ratio:4/3" src="media/truck-final.webp" alt="The finished six-wheel dump truck" loading="lazy"></button><figcaption class="note">The finished truck: six driven wheels, 3D-printed tipping bed and sealed electronics cabinet</figcaption></figure>
         <div class="grid2">
-          <figure><button class="shot photo" data-zoom><img style="aspect-ratio:2/1" src="media/truck-build-chassis.webp" alt="Top view of the chassis with six gear motors, two motor drivers and the tipping gear" loading="lazy"></button><figcaption class="note">Chassis from above: six gear motors, two motor drivers and the tipping gear</figcaption></figure>
-          <figure><button class="shot photo" data-zoom><img style="aspect-ratio:2/1" src="media/truck-build-bed.webp" alt="Top view of the bed seated on the chassis" loading="lazy"></button><figcaption class="note">Bed seated on the chassis, from above</figcaption></figure>
+          <figure><button class="shot photo" data-zoom><img style="aspect-ratio:3/2" src="media/truck-final-top.webp" alt="Top view of the finished truck" loading="lazy"></button><figcaption class="note">From above</figcaption></figure>
+          <figure><button class="shot photo" data-zoom><img style="aspect-ratio:3/2" src="media/truck-final-under.webp" alt="Underside of the truck with six gear motors, the tipping servo and the wiring" loading="lazy"></button><figcaption class="note">Underside: six gear motors and the tipping servo and gear</figcaption></figure>
         </div>
       </div>
     </section>
@@ -992,7 +1010,6 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
       <div class="body">
         <p>The model is parametric: one shared set of equations holds the measured bottle and motor dimensions and updates every part. Motor torque on the ramp, hinge torque for tipping at about 4 N·m, and the center of gravity were all sized by hand. The empty truck balances over its middle axle so it can reach across a gap.</p>
         <p>Reconciling two competing blueprints before the build caught 10 engineering issues on paper, so the final truck was built with no major redesigns.</p>
-        <p class="status">Build photos, test results and the competition outcome will be added in December 2026.</p>
       </div>
     </section>
     <a class="next" href="#bending-tester"><span class="note">Next project</span><strong>3-point bending test machine</strong></a>
@@ -1164,7 +1181,7 @@ var RUNS = [{"v":0,"d":"Baseline simple pipe/channel","m":3.632,"x":10.76,"s":54
 
 /* ---------- project switcher on every case study ---------- */
 (function(){
-  var items = [["bending-tester","Bending test machine","Best Project"],["fea-pipe","FEA-optimized pipe","1st"],["micro-car","Micro-car","2nd"],["corexy-printer","CoreXY 3D printer",""],["dump-truck","RC dump truck",""]];
+  var items = [["bending-tester","Bending test machine","Best Project"],["fea-pipe","FEA-optimized pipe","1st"],["micro-car","Micro-car","2nd"],["corexy-printer","CoreXY 3D printer",""],["dump-truck","RC dump truck","1st"]];
   cases.forEach(function(c){
     var nav = document.createElement("nav"); nav.className = "casebar"; nav.setAttribute("aria-label","Projects");
     items.forEach(function(it){ var a = document.createElement("a"); a.href = "#"+it[0]; a.textContent = it[1]+" "; if(it[2]){ var s = document.createElement("small"); s.textContent = it[2]; a.appendChild(s); } if(it[0]===c.id) a.setAttribute("aria-current","page"); nav.appendChild(a); });
