@@ -517,10 +517,9 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
       </article>
 
       <article class="plate">
-        <a class="plate-media" href="#corexy-printer" data-go="corexy-printer" aria-label="CoreXY desktop 3D printer, open case study"><img class="fit" src="media/printer-hero.webp" alt="CAD model of the CoreXY printer frame, gantry, bed and electronics bay" loading="lazy"></a>
+        <a class="plate-media" href="#corexy-printer" data-go="corexy-printer" aria-label="CoreXY desktop 3D printer, open case study"><img class="fill" src="media/printer-card.webp" alt="The finished CoreXY printer: aluminium tube frame, gantry with red printed mounts, and the bed on three lead screws" loading="lazy"></a>
         <div class="plate-text">
-          <span class="tag open">Being built, results in December 2026</span>
-          <h3><a href="#corexy-printer">CoreXY desktop 3D printer</a></h3>
+                    <h3><a href="#corexy-printer">CoreXY desktop 3D printer</a></h3>
           <p>The full mechanical hardware of a printer. We chose the architecture from four concepts, then checked the design with FEA and fatigue analysis, which led to two design changes.</p>
           <dl class="figs">
             <div><dd>52.1 → 24.6 µm</dd><dt>X-beam deflection at the nozzle</dt></div>
@@ -806,14 +805,29 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
   <div class="wrap">
     <a class="back" href="#work">All work</a>
     <h1 class="case-title">CoreXY desktop 3D printer</h1>
-    <p class="case-lead">The complete mechanical hardware of a desktop printer: frame, motion system, bed and electronics bay, designed for a stiffness and precision competition.</p>
+    <p class="case-lead">The complete mechanical hardware of a desktop printer: frame, motion system, bed and electronics bay, designed and built to stiffness and precision targets.</p>
     <dl class="meta">
-      <div><dt>Status</dt><dd>Being built, results in December 2026</dd></div>
+      <div><dt>Status</dt><dd>Built</dd></div>
       <div><dt>Team</dt><dd>4 people</dd></div>
       <div><dt>Tools</dt><dd>SolidWorks, ANSYS, Python</dd></div>
     </dl>
     <div class="stage"><img class="fit" data-hero src="media/printer-hero.webp" alt="CAD model of the printer: aluminum extrusion frame, CoreXY gantry, bed on three lead screws and an electronics bay"></div>
     <p class="note cap">CAD model at the preliminary design stage. The frozen design replaces the X beam with a 20 × 20 × 2 mm tube.</p>
+
+    <section class="block">
+      <h3>The finished printer</h3>
+      <div class="body">
+        <div class="grid2" style="margin-top:6px">
+          <figure><button class="shot photo" data-zoom><img style="aspect-ratio:4/5" src="media/printer-final.webp" alt="Front view of the finished printer" loading="lazy"></button><figcaption class="note">Front: gantry on top, bed on three lead screws, crank below</figcaption></figure>
+          <figure><button class="shot photo" data-zoom><img style="aspect-ratio:4/5" src="media/printer-final-34.webp" alt="Three-quarter view of the finished printer" loading="lazy"></button><figcaption class="note">Three-quarter view</figcaption></figure>
+        </div>
+        <figure style="margin-top:18px"><button class="shot photo" data-zoom><img style="aspect-ratio:4/3" src="media/printer-final-gantry.webp" alt="The CoreXY gantry: motor mounts, X beam and the carriage on its linear rail" loading="lazy"></button><figcaption class="note">The CoreXY gantry: motor mounts at the corners, the X beam and the carriage on its linear rail</figcaption></figure>
+        <div class="grid2">
+          <figure><button class="shot photo" data-zoom><img style="aspect-ratio:4/3" src="media/printer-final-top.webp" alt="Top view of the gantry, carriage and bed" loading="lazy"></button><figcaption class="note">From above</figcaption></figure>
+          <figure><button class="shot photo" data-zoom><img style="aspect-ratio:4/3" src="media/printer-final-belts.webp" alt="Underside of the base with the belt linking the three lead screws and the crank" loading="lazy"></button><figcaption class="note">Under the base: one belt links the three lead screws to the crank</figcaption></figure>
+        </div>
+      </div>
+    </section>
 
     <section class="block">
       <h3>Choosing the architecture</h3>
@@ -855,7 +869,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
       <h3>The design</h3>
       <div class="body">
         <ul class="plain">
-          <li><b>Frame.</b> 2020 aluminum extrusion, 19 pieces, with blind tapped joints. Designed travel is 206 × 182 × 185 mm at an estimated 8.7 kg.</li>
+          <li><b>Frame.</b> Designed in 2020 aluminum extrusion; built from 20 × 20 mm square aluminum tubes joined with corner brackets. Designed travel is 206 × 182 × 185 mm at an estimated 8.7 kg.</li>
           <li><b>Motion.</b> CoreXY with 9 mm belts, linear rails on every axis.</li>
           <li><b>Bed.</b> A 200 × 200 × 6 mm cast aluminum plate on three lead screws, synchronized by one belt to a single hand crank that needs 0.86 N at the knob and holds position by itself.</li>
           <li><b>Electronics bay.</b> Room, ventilation and cable routing for a power supply and controller board.</li>
@@ -883,7 +897,6 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
           </tbody>
         </table></div>
         <p style="margin-top:20px">Belt stretch is now the largest part of the nozzle deflection, so that is the next thing to improve.</p>
-        <p class="status">Build photos, test results and the competition outcome will be added in December 2026.</p>
       </div>
     </section>
     <a class="next" href="#dump-truck"><span class="note">Next project</span><strong>Six-wheel RC dump truck</strong></a>
