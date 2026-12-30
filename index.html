@@ -24,9 +24,13 @@
 <meta name="twitter:title" content="Ghady Sader, Mechanical Engineering">
 <meta name="twitter:description" content="Ghady Sader, mechanical engineering student at UC Berkeley and the American University of Beirut. Five engineering projects with test results and competition rankings.">
 <meta name="twitter:image" content="https://ghadysader.com/media/og.jpg">
+<link rel="preload" href="fonts/plex.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Plex";src:url("fonts/plex.woff2") format("woff2");font-weight:100 700;font-style:normal;font-display:swap}
+/* system font sized like Plex, so text does not move when Plex arrives */
+@font-face{font-family:"Plex Fallback";src:local("Helvetica Neue"),local("HelveticaNeue"),local("Arial"),local("Liberation Sans");size-adjust:100.6%;font-weight:100 500}
+@font-face{font-family:"Plex Fallback";src:local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:96.6%;font-weight:501 900}
 @font-face{font-family:"Archivo";src:url("fonts/archivo.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
 /* Layout idea: a white engineering sheet. CAD renders sit on it without frames, one typeface
    speaks in three widths (expanded = titles, normal = reading, condensed = drawing notes),
@@ -40,7 +44,7 @@
   --cobalt:#1638D8;
   --hot:#E5391B;
   --display:"Archivo","Arial Black","Helvetica Neue",Arial,sans-serif;
-  --body:"Plex","Helvetica Neue",Arial,sans-serif;
+  --body:"Plex","Plex Fallback","Helvetica Neue",Arial,sans-serif;
   --gut:clamp(18px,4.2vw,64px);
   --max:1360px;
   color-scheme:light;
@@ -171,7 +175,7 @@ dl{margin:0}
 @media (max-width:600px){.plate-media.has-build img.fit{inset:22% 10% 2% 0;width:90%;height:76%}.plate-media .build{width:42%;padding:4px 4px 0}.plate-media .build span{font-size:.68rem;padding:4px 2px 5px}}
 .plate-media .inset{position:absolute;right:4%;bottom:5%;width:23%;aspect-ratio:9/16;object-fit:cover;border-radius:5px;box-shadow:0 18px 40px -12px rgba(16,20,28,.55);border:2px solid var(--paper)}
 .plate-media.duo{display:grid;grid-template-columns:.62fr 1fr;gap:0}
-.plate-media.duo video{width:100%;height:100%;object-fit:cover}
+.plate-media.duo video,.plate-media.duo canvas{width:100%;height:100%;object-fit:cover}
 .plate-media.duo img{width:100%;height:100%;object-fit:cover}
 .plate-media::after{content:"See the full project";position:absolute;left:16px;bottom:14px;padding:7px 14px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:.82rem;font-weight:600;transition:background-color .25s,padding .25s}
 .plate-media:hover::after,.plate-media:focus-visible::after{background:var(--cobalt);padding-inline:20px}
@@ -438,7 +442,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
         <p class="h-lead">Mechanical Engineering student, UC Berkeley and the American University of Beirut</p>
         <p class="h-about">I am a mechanical engineering student who designs and builds machines, and most of the ones on this page were built to compete. I interned at <a href="#experience">VMT GmbH (Herrenknecht Group)</a> in Germany on navigation systems for tunnel boring machines, and with the <a href="#born-global">Born Global Foundation</a> (based in Portland, Maine) on coatings for solar panels. I also founded the <a href="#honor-society">AUB Honor Society</a>, which has 1,877 members and is the largest student society in AUB's history.</p>
       </div>
-      <figure class="h-photo"><img src="media/headshot-top.webp" alt="Portrait of Ghady Sader" width="720" height="900"></figure>
+      <figure class="h-photo"><img fetchpriority="high" src="media/headshot-top.webp" alt="Portrait of Ghady Sader" width="720" height="900"></figure>
     </div>
     <div class="aw" id="awards">
       <h2 class="aw-h">Engineering and academic awards</h2>
@@ -471,7 +475,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
       <article class="plate">
         <a class="plate-media duo" style="grid-template-columns:1.08fr 1fr" href="#bending-tester" data-go="bending-tester" aria-label="3-point bending test machine, Best Project Award, open case study">
           <span class="medal">Best Project Award</span>
-          <video id="pv-bend" data-auto muted loop playsinline preload="metadata" poster="media/bend-poster.webp" src="media/bend-test.mp4"></video>
+          <video id="pv-bend" data-auto data-frames="bend-test,360,538,12,5,4,138" muted loop playsinline preload="metadata" poster="media/bend-poster.webp" src="media/bend-test.mp4"></video>
           <span class="plot"><span class="now"><span id="h-now">0 MPa</span><small>Stress in the specimen</small></span><svg id="h-plot" viewBox="0 0 400 250" role="img" aria-label="Stress against strain drawn in step with the video, rising to about 100 MPa before the specimen fractures"></svg></span>
         </a>
         <div class="plate-text">
@@ -488,7 +492,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
       </article>
 
       <article class="plate">
-        <a class="plate-media" href="#dump-truck" data-go="dump-truck" aria-label="Six-wheel RC dump truck, 1st place, open case study"><span class="medal">1st place</span><img class="fill" src="media/truck-final.webp" alt="The finished six-wheel dump truck with its tipping bed and electronics cabinet" loading="lazy"><video class="inset" style="aspect-ratio:3/4;width:27%" data-auto muted loop playsinline preload="none" poster="media/truck-run-poster.webp" src="media/truck-run.mp4" aria-label="The truck carrying, tipping and returning the 2 kg load"></video></a>
+        <a class="plate-media" href="#dump-truck" data-go="dump-truck" aria-label="Six-wheel RC dump truck, 1st place, open case study"><span class="medal">1st place</span><img class="fill" src="media/truck-final.webp" srcset="media/truck-final-m.webp 1080w, media/truck-final.webp 1600w" sizes="(max-width:900px) 82vw, 60vw" alt="The finished six-wheel dump truck with its tipping bed and electronics cabinet" loading="lazy"><video class="inset" style="aspect-ratio:3/4;width:27%" data-auto data-frames="truck-run,240,314,8,7,5,137" muted loop playsinline preload="none" poster="media/truck-run-poster.webp" src="media/truck-run.mp4" aria-label="The truck carrying, tipping and returning the 2 kg load"></video></a>
         <div class="plate-text">
           <p class="rank"><b>1st place</b><span>RC Dump Truck Competition, 1st of 21 teams of six students</span></p>
           <h3><a href="#dump-truck">Six-wheel RC dump truck</a></h3>
@@ -503,7 +507,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
       </article>
 
       <article class="plate">
-        <a class="plate-media" href="#fea-pipe" data-go="fea-pipe" aria-label="FEA-optimized steel pipe, 1st place, open case study"><span class="medal">1st place</span><img class="fit" src="media/pipe-stress.webp" alt="Von Mises stress plot of the final pipe design with its tapered web"></a>
+        <a class="plate-media" href="#fea-pipe" data-go="fea-pipe" aria-label="FEA-optimized steel pipe, 1st place, open case study"><span class="medal">1st place</span><img loading="lazy" class="fit" src="media/pipe-stress.webp" alt="Von Mises stress plot of the final pipe design with its tapered web"></a>
         <div class="plate-text">
           <p class="rank"><b>1st place</b><span>FEA Structural Optimization Competition, 1st of 21 teams of four students</span></p>
           <h3><a href="#fea-pipe">FEA-optimized steel pipe</a></h3>
@@ -521,7 +525,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
         <a class="plate-media" href="#micro-car" data-go="micro-car" aria-label="Off-road micro-car, 2nd place, open case study">
           <span class="medal">2nd place</span>
           <img class="fit" style="inset:6% 27% 6% 2%;width:71%;height:88%" src="media/car-front.webp" alt="The four-wheel-drive micro-car with its motor, battery and off-road tires" loading="lazy">
-          <video class="inset" data-auto muted loop playsinline preload="none" poster="media/car-ramp-poster.webp" src="media/car-ramp.mp4"></video>
+          <video class="inset" data-auto data-frames="car-ramp,216,384,8,7,5,181" muted loop playsinline preload="none" poster="media/car-ramp-poster.webp" src="media/car-ramp.mp4"></video>
         </a>
         <div class="plate-text">
           <p class="rank"><b>2nd place</b><span>Micro-Car Competition, 2nd of 25 teams of four to five students</span></p>
@@ -537,7 +541,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
       </article>
 
       <article class="plate">
-        <a class="plate-media" href="#corexy-printer" data-go="corexy-printer" aria-label="CoreXY desktop 3D printer, open case study"><img class="fill" src="media/printer-card.webp" alt="The finished CoreXY printer: aluminium tube frame, gantry with red printed mounts, and the bed on three lead screws" loading="lazy"></a>
+        <a class="plate-media" href="#corexy-printer" data-go="corexy-printer" aria-label="CoreXY desktop 3D printer, open case study"><img class="fill" src="media/printer-card.webp" srcset="media/printer-card-m.webp 1080w, media/printer-card.webp 1800w" sizes="(max-width:900px) 82vw, 60vw" alt="The finished CoreXY printer: aluminium tube frame, gantry with red printed mounts, and the bed on three lead screws" loading="lazy"></a>
         <div class="plate-text">
                     <h3><a href="#corexy-printer">CoreXY desktop 3D printer</a></h3>
           <p>The full mechanical hardware of a printer. We chose the architecture from four concepts, then checked the design with FEA and fatigue analysis, which led to two design changes.</p>
@@ -602,10 +606,10 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
         </ul>
       </div>
       <div class="strip" aria-label="Photos from the VMT internship">
-        <figure><button class="shot photo tall" data-zoom><img src="media/vmt-tunnel.webp" alt="A person in a VMT jacket and hard hat walking through a narrow concrete tunnel lined with pipes and hoses" loading="lazy"></button><figcaption class="note">Inside a tunnel under construction, on a site visit</figcaption></figure>
-        <figure><button class="shot photo tall" data-zoom><img src="media/vmt-cabin.webp" alt="Control desk with rows of switches, pressure gauges and four screens showing machine data" loading="lazy"></button><figcaption class="note">Control cabin of a tunneling machine</figcaption></figure>
-        <figure><button class="shot photo tall" data-zoom><img src="media/vmt-lab.webp" alt="A sensor on an optical table aimed at a dotted calibration board on a rail" loading="lazy"></button><figcaption class="note">Calibration lab for navigation sensors</figcaption></figure>
-        <figure><button class="shot photo tall" data-zoom><img src="media/vmt-rig.webp" alt="A sensor on an aluminum frame facing coded markers across a concrete hall" loading="lazy"></button><figcaption class="note">Test setup with coded reference markers</figcaption></figure>
+        <figure><button class="shot photo tall" data-zoom><img src="media/vmt-tunnel.webp" srcset="media/vmt-tunnel-m.webp 1080w, media/vmt-tunnel.webp 1100w" sizes="(max-width:900px) 82vw, 60vw" alt="A person in a VMT jacket and hard hat walking through a narrow concrete tunnel lined with pipes and hoses" loading="lazy"></button><figcaption class="note">Inside a tunnel under construction, on a site visit</figcaption></figure>
+        <figure><button class="shot photo tall" data-zoom><img src="media/vmt-cabin.webp" srcset="media/vmt-cabin-m.webp 1080w, media/vmt-cabin.webp 1100w" sizes="(max-width:900px) 82vw, 60vw" alt="Control desk with rows of switches, pressure gauges and four screens showing machine data" loading="lazy"></button><figcaption class="note">Control cabin of a tunneling machine</figcaption></figure>
+        <figure><button class="shot photo tall" data-zoom><img src="media/vmt-lab.webp" srcset="media/vmt-lab-m.webp 1080w, media/vmt-lab.webp 1100w" sizes="(max-width:900px) 82vw, 60vw" alt="A sensor on an optical table aimed at a dotted calibration board on a rail" loading="lazy"></button><figcaption class="note">Calibration lab for navigation sensors</figcaption></figure>
+        <figure><button class="shot photo tall" data-zoom><img src="media/vmt-rig.webp" srcset="media/vmt-rig-m.webp 1080w, media/vmt-rig.webp 1100w" sizes="(max-width:900px) 82vw, 60vw" alt="A sensor on an aluminum frame facing coded markers across a concrete hall" loading="lazy"></button><figcaption class="note">Test setup with coded reference markers</figcaption></figure>
       </div>
       <div class="row" id="born-global" style="scroll-margin-top:46vh">
         <p class="note num">June to December 2025<br>Portland, Maine (worked remotely)</p>
@@ -627,11 +631,11 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
     <div id="honor-society" style="scroll-margin-top:90px">
       <p class="lead-say">I founded the largest student society in the history of AUB: <b class="num">1,877</b> scholars.</p>
       <div class="hs">
-        <figure class="big"><button class="shot photo" data-zoom><img src="media/hs-hall.webp" alt="Ghady Sader at the lectern addressing a full auditorium, seen from the back rows" loading="lazy"></button><figcaption class="note">Addressing a full hall of Honor Society members</figcaption></figure>
+        <figure class="big"><button class="shot photo" data-zoom><img src="media/hs-hall.webp" srcset="media/hs-hall-m.webp 1080w, media/hs-hall.webp 1122w" sizes="(max-width:900px) 82vw, 60vw" alt="Ghady Sader at the lectern addressing a full auditorium, seen from the back rows" loading="lazy"></button><figcaption class="note">Addressing a full hall of Honor Society members</figcaption></figure>
         <figure><button class="shot photo" data-zoom><img src="media/hs-partnership.webp" alt="Ghady Sader at the lectern presenting a slide to new members" loading="lazy"></button><figcaption class="note">Presenting the society to new members at the 2026–27 induction ceremony</figcaption></figure>
-        <figure><button class="shot photo" data-zoom><img src="media/hs-event.webp" alt="Speakers on stage at an Honor Society entrepreneurship event" loading="lazy"></button><figcaption class="note">Entrepreneurship event with a live investor discussion</figcaption></figure>
-        <figure><button class="shot photo" data-zoom><img src="media/hs-podcast.webp" alt="Camera recording an episode of the Honor Society podcast" loading="lazy"></button><figcaption class="note">Launching the society's podcast: recording the first episode</figcaption></figure>
-        <figure><button class="shot photo" data-zoom><img src="media/hs-outreach.webp" alt="An Honor Society presentation to a hall of high-school students" loading="lazy"></button><figcaption class="note">Honor Society ambassadors presenting at a high school in the UAE</figcaption></figure>
+        <figure><button class="shot photo" data-zoom><img src="media/hs-event.webp" srcset="media/hs-event-m.webp 1080w, media/hs-event.webp 1280w" sizes="(max-width:900px) 82vw, 60vw" alt="Speakers on stage at an Honor Society entrepreneurship event" loading="lazy"></button><figcaption class="note">Entrepreneurship event with a live investor discussion</figcaption></figure>
+        <figure><button class="shot photo" data-zoom><img src="media/hs-podcast.webp" srcset="media/hs-podcast-m.webp 1080w, media/hs-podcast.webp 1600w" sizes="(max-width:900px) 82vw, 60vw" alt="Camera recording an episode of the Honor Society podcast" loading="lazy"></button><figcaption class="note">Launching the society's podcast: recording the first episode</figcaption></figure>
+        <figure><button class="shot photo" data-zoom><img src="media/hs-outreach.webp" srcset="media/hs-outreach-m.webp 1080w, media/hs-outreach.webp 1600w" sizes="(max-width:900px) 82vw, 60vw" alt="An Honor Society presentation to a hall of high-school students" loading="lazy"></button><figcaption class="note">Honor Society ambassadors presenting at a high school in the UAE</figcaption></figure>
       </div>
       <div class="rows">
         <div class="row">
@@ -706,7 +710,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
       <div><dt>Result</dt><dd>1st place</dd></div>
       <div><dt>Tools</dt><dd>SolidWorks Simulation</dd></div>
     </dl>
-    <div class="stage"><img class="fit" data-hero src="media/pipe-stress.webp" alt="Von Mises stress across the final pipe, highest along the top edge of the web at the wall"></div>
+    <div class="stage"><img loading="lazy" class="fit" data-hero src="media/pipe-stress.webp" alt="Von Mises stress across the final pipe, highest along the top edge of the web at the wall"></div>
     <p class="note cap">Von Mises stress in the final design, peaking at 8.1 MPa. Post-processed from the SolidWorks Simulation results.</p>
 
     <section class="block">
@@ -778,7 +782,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
       <div><dt>Role</dt><dd>Team lead, team of 4</dd></div>
       <div><dt>Tools</dt><dd>3D printing, Python</dd></div>
     </dl>
-    <div class="stage" style="background:#fff"><img class="fill" data-hero src="media/bend-seq.webp" alt="Four frames of one test: the specimen at rest, bending, at maximum load and fractured"></div>
+    <div class="stage" style="background:#fff"><img loading="lazy" class="fill" data-hero src="media/bend-seq.webp" alt="Four frames of one test: the specimen at rest, bending, at maximum load and fractured"></div>
     <p class="note cap">One test from start to fracture, taken from the recording.</p>
 
     <section class="block">
@@ -795,7 +799,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
           <li><b>Software.</b> Custom Python software handles motor control and real-time force-displacement acquisition. It jogs the crosshead at a set speed, zeroes the reading, starts a test with one click, plots the data live and exports it as CSV. A specimen-shape setting lets it convert force to stress.</li>
         </ul>
         <div class="grid2" style="max-width:860px">
-          <figure><div class="vid"><video style="aspect-ratio:436/652" controls muted loop playsinline preload="metadata" poster="media/bend-poster.webp" src="media/bend-test.mp4"></video></div><figcaption class="note">A full test, from first contact to fracture</figcaption></figure>
+          <figure><div class="vid"><video style="aspect-ratio:436/652" controls muted loop playsinline preload="none" data-poster="media/bend-poster.webp" src="media/bend-test.mp4"></video></div><figcaption class="note">A full test, from first contact to fracture</figcaption></figure>
           <figure><button class="shot photo" data-zoom><img style="aspect-ratio:720/390" src="media/bend-gui.webp" alt="The control software window with jog, zero, start test and save buttons" loading="lazy"></button><figcaption class="note">The control software</figcaption></figure>
         </div>
       </div>
@@ -823,7 +827,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
       <div><dt>Role</dt><dd>Lead designer and builder, team of 4</dd></div>
       <div><dt>Tools</dt><dd>SolidWorks, ANSYS, Python</dd></div>
     </dl>
-    <div class="stage"><img class="fit" data-hero src="media/printer-hero.webp" alt="CAD model of the printer: aluminum extrusion frame, CoreXY gantry, bed on three lead screws and an electronics bay"></div>
+    <div class="stage"><img loading="lazy" class="fit" data-hero src="media/printer-hero.webp" alt="CAD model of the printer: aluminum extrusion frame, CoreXY gantry, bed on three lead screws and an electronics bay"></div>
     <p class="note cap">CAD model at the preliminary design stage. The frozen design replaces the X beam with a 20 × 20 × 2 mm tube.</p>
 
     <section class="block">
@@ -832,13 +836,13 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
         <p>We designed and built the printer's complete mechanical hardware. Motors and electronics were not included.</p>
         <p><b>My role.</b> I did most of the design and the build, from choosing the CoreXY layout to the CAD, the analysis and the assembly. When ANSYS showed that the X beam was twisting, I redesigned it and cut its deflection by 53%.</p>
         <div class="grid2" style="margin-top:6px">
-          <figure><button class="shot photo" data-zoom><img style="aspect-ratio:4/5" src="media/printer-final.webp" alt="Front view of the finished printer" loading="lazy"></button><figcaption class="note">Front: gantry on top, bed on three lead screws, crank below</figcaption></figure>
-          <figure><button class="shot photo" data-zoom><img style="aspect-ratio:4/5" src="media/printer-final-34.webp" alt="Three-quarter view of the finished printer" loading="lazy"></button><figcaption class="note">Three-quarter view</figcaption></figure>
+          <figure><button class="shot photo" data-zoom><img style="aspect-ratio:4/5" src="media/printer-final.webp" srcset="media/printer-final-m.webp 1080w, media/printer-final.webp 1440w" sizes="(max-width:900px) 82vw, 60vw" alt="Front view of the finished printer" loading="lazy"></button><figcaption class="note">Front: gantry on top, bed on three lead screws, crank below</figcaption></figure>
+          <figure><button class="shot photo" data-zoom><img style="aspect-ratio:4/5" src="media/printer-final-34.webp" srcset="media/printer-final-34-m.webp 1080w, media/printer-final-34.webp 1440w" sizes="(max-width:900px) 82vw, 60vw" alt="Three-quarter view of the finished printer" loading="lazy"></button><figcaption class="note">Three-quarter view</figcaption></figure>
         </div>
-        <figure style="margin-top:18px"><button class="shot photo" data-zoom><img style="aspect-ratio:4/3" src="media/printer-final-gantry.webp" alt="The CoreXY gantry: motor mounts, X beam and the carriage on its linear rail" loading="lazy"></button><figcaption class="note">The CoreXY gantry: motor mounts at the corners, the X beam and the carriage on its linear rail</figcaption></figure>
+        <figure style="margin-top:18px"><button class="shot photo" data-zoom><img style="aspect-ratio:4/3" src="media/printer-final-gantry.webp" srcset="media/printer-final-gantry-m.webp 1080w, media/printer-final-gantry.webp 1800w" sizes="(max-width:900px) 82vw, 60vw" alt="The CoreXY gantry: motor mounts, X beam and the carriage on its linear rail" loading="lazy"></button><figcaption class="note">The CoreXY gantry: motor mounts at the corners, the X beam and the carriage on its linear rail</figcaption></figure>
         <div class="grid2">
-          <figure><button class="shot photo" data-zoom><img style="aspect-ratio:4/3" src="media/printer-final-top.webp" alt="Top view of the gantry, carriage and bed" loading="lazy"></button><figcaption class="note">From above</figcaption></figure>
-          <figure><button class="shot photo" data-zoom><img style="aspect-ratio:4/3" src="media/printer-final-belts.webp" alt="Underside of the base with the belt linking the three lead screws and the crank" loading="lazy"></button><figcaption class="note">Under the base: one belt links the three lead screws to the crank</figcaption></figure>
+          <figure><button class="shot photo" data-zoom><img style="aspect-ratio:4/3" src="media/printer-final-top.webp" srcset="media/printer-final-top-m.webp 1080w, media/printer-final-top.webp 1800w" sizes="(max-width:900px) 82vw, 60vw" alt="Top view of the gantry, carriage and bed" loading="lazy"></button><figcaption class="note">From above</figcaption></figure>
+          <figure><button class="shot photo" data-zoom><img style="aspect-ratio:4/3" src="media/printer-final-belts.webp" srcset="media/printer-final-belts-m.webp 1080w, media/printer-final-belts.webp 1800w" sizes="(max-width:900px) 82vw, 60vw" alt="Underside of the base with the belt linking the three lead screws and the crank" loading="lazy"></button><figcaption class="note">Under the base: one belt links the three lead screws to the crank</figcaption></figure>
         </div>
       </div>
     </section>
@@ -889,7 +893,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
           <li><b>Electronics bay.</b> Room, ventilation and cable routing for a power supply and controller board.</li>
         </ul>
         <div class="grid3">
-          <figure><button class="shot tall" data-zoom><img src="media/printer-exploded.webp" alt="Exploded view of gantry, frame and electronics bay" loading="lazy"></button><figcaption class="note">Exploded view</figcaption></figure>
+          <figure><button class="shot tall" data-zoom><img src="media/printer-exploded.webp" srcset="media/printer-exploded-m.webp 1080w, media/printer-exploded.webp 1600w" sizes="(max-width:900px) 82vw, 60vw" alt="Exploded view of gantry, frame and electronics bay" loading="lazy"></button><figcaption class="note">Exploded view</figcaption></figure>
           <figure><button class="shot tall" data-zoom><img src="media/printer-gantry.webp" alt="Close-up of the gantry, rail and carriage" loading="lazy"></button><figcaption class="note">Gantry and carriage</figcaption></figure>
           <figure><button class="shot tall" data-zoom><img src="media/printer-bay.webp" alt="Cutaway of the electronics bay and the belt that links the lead screws" loading="lazy"></button><figcaption class="note">Bay and Z drive</figcaption></figure>
         </div>
@@ -927,15 +931,15 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
       <div><dt>Result</dt><dd>2nd place</dd></div>
       <div><dt>Role</dt><dd>Design and manufacturing lead, team of 4</dd></div>
     </dl>
-    <div class="stage"><img class="fit" data-hero src="media/car-front.webp" alt="The micro-car: plywood chassis, DC gear motor, battery under a steel strap and four off-road tires"></div>
+    <div class="stage"><img loading="lazy" class="fit" data-hero src="media/car-front.webp" alt="The micro-car: plywood chassis, DC gear motor, battery under a steel strap and four off-road tires"></div>
 
     <section class="block">
       <h3>The contest</h3>
       <div class="body">
         <p>Four events decide the ranking: a sprint, an obstacle course, a 30° ramp climb and a tug of war. Speed matters in the sprint and torque matters on the ramp and in the tug of war, so the gear ratio had to balance the two.</p>
         <div class="vids" style="max-width:580px;grid-template-columns:repeat(2,minmax(0,1fr))">
-          <figure><div class="vid"><video controls muted loop playsinline preload="metadata" poster="media/car-ramp-poster.webp" src="media/car-ramp.mp4"></video></div><figcaption class="note">Full ramp climb to the top, at 2.5× speed</figcaption></figure>
-          <figure><div class="vid"><video controls muted loop playsinline preload="metadata" poster="media/car-sprint-poster.webp" src="media/car-sprint.mp4"></video></div><figcaption class="note">Tug of war</figcaption></figure>
+          <figure><div class="vid"><video controls muted loop playsinline preload="none" data-poster="media/car-ramp-poster.webp" src="media/car-ramp.mp4"></video></div><figcaption class="note">Full ramp climb to the top, at 2.5× speed</figcaption></figure>
+          <figure><div class="vid"><video controls muted loop playsinline preload="none" data-poster="media/car-sprint-poster.webp" src="media/car-sprint.mp4"></video></div><figcaption class="note">Tug of war</figcaption></figure>
         </div>
       </div>
     </section>
@@ -946,9 +950,9 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
         <p>A single DC gear motor drives the first axle through a timing belt with a 3:1 reduction, which gives up some speed for the torque needed on the ramp and in the tug of war. A second belt under the chassis ties the two axles together, so all four wheels are driven and the car keeps pulling when one axle is in the air over a pipe.</p>
         <p>We made the parts ourselves: lathe-turned steel shafts, a milled baseplate, bearing holders, motor and battery mounts, fused wiring and the belt drive. Each axle runs in ball bearings pressed into its holders under the baseplate.</p>
         <div class="grid3">
-          <figure><button class="shot" data-zoom><img src="media/car-hero.webp" alt="Motor pulley, belt and axle pulley seen from the side" loading="lazy"></button><figcaption class="note">Motor to axle, 3:1</figcaption></figure>
-          <figure><button class="shot photo" data-zoom><img src="media/car-under.webp" alt="Underside of the car showing the belt that links both axles and the bearing blocks" loading="lazy"></button><figcaption class="note">Axle to axle, under the chassis</figcaption></figure>
-          <figure><button class="shot" data-zoom><img src="media/car-top.webp" alt="Top view of the car layout" loading="lazy"></button><figcaption class="note">Layout from above</figcaption></figure>
+          <figure><button class="shot" data-zoom><img src="media/car-hero.webp" srcset="media/car-hero-m.webp 1080w, media/car-hero.webp 1800w" sizes="(max-width:900px) 82vw, 60vw" alt="Motor pulley, belt and axle pulley seen from the side" loading="lazy"></button><figcaption class="note">Motor to axle, 3:1</figcaption></figure>
+          <figure><button class="shot photo" data-zoom><img src="media/car-under.webp" srcset="media/car-under-m.webp 1080w, media/car-under.webp 1512w" sizes="(max-width:900px) 82vw, 60vw" alt="Underside of the car showing the belt that links both axles and the bearing blocks" loading="lazy"></button><figcaption class="note">Axle to axle, under the chassis</figcaption></figure>
+          <figure><button class="shot" data-zoom><img src="media/car-top.webp" srcset="media/car-top-m.webp 1080w, media/car-top.webp 1671w" sizes="(max-width:900px) 82vw, 60vw" alt="Top view of the car layout" loading="lazy"></button><figcaption class="note">Layout from above</figcaption></figure>
         </div>
       </div>
     </section>
@@ -975,7 +979,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
         <button type="button" data-src="media/truck-internals.webp" aria-pressed="false">Inside</button>
         <button type="button" data-src="media/truck-exploded.webp" aria-pressed="false">Exploded</button>
       </div>
-      <img class="fit swap" data-hero id="truck-img" src="media/truck-hero.webp" alt="CAD model of the six-wheel dump truck">
+      <img loading="lazy" class="fit swap" data-hero id="truck-img" src="media/truck-hero.webp" alt="CAD model of the six-wheel dump truck">
     </div>
     <p class="note cap">Fusion 360 model, 305 components. In the tipping views the bed is posed at 38° about its hinge.</p>
 
@@ -1000,8 +1004,8 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
           <li><b>Every gap crossed.</b> It crossed all the gaps, including the 15 cm one, several times back and forth.</li>
         </ul>
         <div class="vids" style="max-width:640px;align-items:start">
-          <figure><div class="vid"><video controls muted loop playsinline preload="metadata" style="aspect-ratio:auto" poster="media/truck-run-poster.webp" src="media/truck-run.mp4"></video></div><figcaption class="note">Payload run: carry, tip and return</figcaption></figure>
-          <figure><div class="vid"><video controls muted loop playsinline preload="metadata" style="aspect-ratio:auto" poster="media/truck-gaps-poster.webp" src="media/truck-gaps.mp4"></video></div><figcaption class="note">Crossing the gaps</figcaption></figure>
+          <figure><div class="vid"><video controls muted loop playsinline preload="none" style="aspect-ratio:auto" data-poster="media/truck-run-poster.webp" src="media/truck-run.mp4"></video></div><figcaption class="note">Payload run: carry, tip and return</figcaption></figure>
+          <figure><div class="vid"><video controls muted loop playsinline preload="none" style="aspect-ratio:auto" data-poster="media/truck-gaps-poster.webp" src="media/truck-gaps.mp4"></video></div><figcaption class="note">Crossing the gaps</figcaption></figure>
         </div>
       </div>
     </section>
@@ -1021,10 +1025,10 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
     <section class="block">
       <h3>The finished truck</h3>
       <div class="body">
-        <figure style="margin-top:6px"><button class="shot photo" data-zoom><img style="aspect-ratio:4/3" src="media/truck-final.webp" alt="The finished six-wheel dump truck" loading="lazy"></button><figcaption class="note">The finished truck: six driven wheels, 3D-printed tipping bed and sealed electronics cabinet</figcaption></figure>
+        <figure style="margin-top:6px"><button class="shot photo" data-zoom><img style="aspect-ratio:4/3" src="media/truck-final.webp" srcset="media/truck-final-m.webp 1080w, media/truck-final.webp 1600w" sizes="(max-width:900px) 82vw, 60vw" alt="The finished six-wheel dump truck" loading="lazy"></button><figcaption class="note">The finished truck: six driven wheels, 3D-printed tipping bed and sealed electronics cabinet</figcaption></figure>
         <div class="grid2">
-          <figure><button class="shot photo" data-zoom><img style="aspect-ratio:3/2" src="media/truck-final-top.webp" alt="Top view of the finished truck" loading="lazy"></button><figcaption class="note">From above</figcaption></figure>
-          <figure><button class="shot photo" data-zoom><img style="aspect-ratio:3/2" src="media/truck-final-under.webp" alt="Underside of the truck with six gear motors, the tipping servo and the wiring" loading="lazy"></button><figcaption class="note">Underside: six gear motors and the tipping servo and gear</figcaption></figure>
+          <figure><button class="shot photo" data-zoom><img style="aspect-ratio:3/2" src="media/truck-final-top.webp" srcset="media/truck-final-top-m.webp 1080w, media/truck-final-top.webp 1600w" sizes="(max-width:900px) 82vw, 60vw" alt="Top view of the finished truck" loading="lazy"></button><figcaption class="note">From above</figcaption></figure>
+          <figure><button class="shot photo" data-zoom><img style="aspect-ratio:3/2" src="media/truck-final-under.webp" srcset="media/truck-final-under-m.webp 1080w, media/truck-final-under.webp 1600w" sizes="(max-width:900px) 82vw, 60vw" alt="Underside of the truck with six gear motors, the tipping servo and the wiring" loading="lazy"></button><figcaption class="note">Underside: six gear motors and the tipping servo and gear</figcaption></figure>
         </div>
       </div>
     </section>
@@ -1054,6 +1058,7 @@ var homeY = 0, current = null;
 function apply(h){
   var isCase = ids.indexOf(h) > -1;
   cases.forEach(function(c){ c.hidden = c.id !== h; });
+  if(isCase) $$("#"+h+" video[data-poster]").forEach(function(v){ v.poster = v.dataset.poster; v.removeAttribute("data-poster"); v.preload = "metadata"; });
   home.hidden = isCase;
   $$(".nav a").forEach(function(a){ a.removeAttribute("aria-current"); });
   if(isCase){ window.scrollTo(0,0); $(".nav a[href='#work']").setAttribute("aria-current","true"); }
@@ -1118,7 +1123,7 @@ var plotRaf;
 function plotLoop(){ drawPlot(bendV.currentTime); if(!bendV.paused) plotRaf = requestAnimationFrame(plotLoop); }
 bendV.addEventListener("play", function(){ cancelAnimationFrame(plotRaf); plotLoop(); });
 bendV.addEventListener("seeked", function(){ drawPlot(bendV.currentTime); });
-drawPlot(RM ? TF*0.985 : 0);
+drawPlot(0);
 function measure(){}
 function startLoop(){}
 if("IntersectionObserver" in window){
@@ -1126,9 +1131,138 @@ if("IntersectionObserver" in window){
 }
 
 /* ---------- videos play only while on screen ---------- */
+/* Phones in low power mode refuse to start a video without a tap. When that happens the page
+   decodes the clip itself (media/<name>-lp.mp4, 30 frames a second) and draws it on a canvas.
+   Browsers that cannot decode video this way get image sheets (media/<name>-f1.webp and so on). */
+
+/* reads the few tables needed from a one-track mp4 without B-frames, whose frames lie back to back;
+   the tables come first, so a clip can start while the rest is still downloading */
+function readClip(u){
+  var d = new DataView(u.buffer);
+  function box(name, from, to){
+    for(var p = from; p+8 <= to;){ var n = d.getUint32(p), k = String.fromCharCode(u[p+4],u[p+5],u[p+6],u[p+7]); if(k === name) return [p+8, p+n]; if(n < 8) break; p += n; }
+    throw new Error("No "+name+" in clip");
+  }
+  var r = [0, u.length]; ["moov","trak","mdia","minf","stbl"].forEach(function(n){ r = box(n, r[0], r[1]); });
+  var sd = box("stsd", r[0], r[1]), av = box("avc1", sd[0]+8, sd[1]), cc = box("avcC", av[0]+78, av[1]);
+  var sz = box("stsz", r[0], r[1])[0], ss = box("stss", r[0], r[1])[0], at = d.getUint32(box("stco", r[0], r[1])[0]+8);
+  var keys = {}, i, frames = [];
+  for(i = 0; i < d.getUint32(ss+4); i++) keys[d.getUint32(ss+8+i*4)-1] = true;
+  for(i = 0; i < d.getUint32(sz+8); i++){ var len = d.getUint32(sz+12+i*4); frames.push({key:!!keys[i], from:at, to:at+len}); at += len; }
+  var hex = function(x){ return (x < 16 ? "0" : "")+x.toString(16); };
+  return {frames:frames, config:{codec:"avc1."+hex(u[cc[0]+1])+hex(u[cc[0]+2])+hex(u[cc[0]+3]), codedWidth:d.getUint16(av[0]+24), codedHeight:d.getUint16(av[0]+26), description:u.slice(cc[0], cc[1]), optimizeForLatency:true}};
+}
+function framePlayer(v){
+  var f = v.dataset.frames.split(","), name = f[0], FPS = 30, src = null, started = false, t = 0, last = 0, raf = 0, shown = false, ready;
+  var c = document.createElement("canvas"), g = c.getContext("2d");
+  c.className = v.className; c.style.cssText = v.style.cssText;
+  c.setAttribute("role","img"); c.setAttribute("aria-label", v.getAttribute("aria-label") || "Test video");
+
+  /* full-rate source: a decoder kept a few frames ahead */
+  function decoded(clip, file){
+    var N = clip.frames.length, dec = null, fed = 0, queue = [], fails = 0, waited = 0;
+    function open(){
+      queue.forEach(function(q){ q.close(); }); queue = []; fed = 0; t = 0;
+      dec = new VideoDecoder({output:function(q){ queue.push(q); }, error:function(){ dec = null; fails++; }});
+      dec.configure(clip.config);
+    }
+    return {len:N/FPS, draw:function(want, dt){
+      if(fails > 3 || waited > 3) return sheets();
+      if(!dec || dec.state === "closed"){ open(); want = 0; }
+      while(queue.length + dec.decodeQueueSize < 5 && fed < want+8){ var s = clip.frames[fed%N]; if(s.to > file.have) break; dec.decode(new EncodedVideoChunk({type:s.key ? "key" : "delta", timestamp:Math.round(fed*1e6/FPS), data:file.bytes.subarray(s.from, s.to)})); fed++; }
+      var hit = null;
+      while(queue.length && Math.round(queue[0].timestamp*FPS/1e6) <= want){ if(hit) hit.close(); hit = queue.shift(); }
+      if(!hit){ if(fed > want+3) waited += dt; return false; }
+      waited = 0;
+      if(c.width !== hit.displayWidth){ c.width = hit.displayWidth; c.height = hit.displayHeight; }
+      g.drawImage(hit,0,0,c.width,c.height); hit.close();
+      return true;
+    }};
+  }
+  /* last resort: image sheets */
+  function sheets(){
+    var w = +f[1], h = +f[2], fps = +f[3], cols = +f[4], per = cols*f[5], n = +f[6], im = [], was = -1;
+    function get(i){ if(!im[i]){ im[i] = new Image(); im[i].src = "media/"+name+"-f"+(i+1)+".webp"; } return im[i]; }
+    c.width = w; c.height = h; t = 0; frame = -1;
+    src = {len:n/fps, draw:function(want){
+      var i = Math.floor(want/FPS*fps) % n, k = Math.floor(i/per), m = get(k); get((k+1) % Math.ceil(n/per));
+      if(!m.complete || !m.naturalWidth) return false;
+      if(i !== was){ g.drawImage(m,(i%per%cols)*w,Math.floor(i%per/cols)*h,w,h,0,0,w,h); was = i; }
+      return true;
+    }};
+    return false;
+  }
+  function load(){
+    if(started) return ready; started = true;
+    if(!window.VideoDecoder || !window.EncodedVideoChunk) return sheets();
+    var file = {bytes:new Uint8Array(1<<20), have:0}, asked = false;
+    function start(){
+      if(asked) return; var clip;
+      try{ clip = readClip(file.bytes.subarray(0, file.have).slice()); }catch(e){ return; }
+      asked = true;
+      return VideoDecoder.isConfigSupported(clip.config).then(function(s){ if(!s.supported) throw new Error("Unsupported"); src = decoded(clip, file); });
+    }
+    ready = fetch("media/"+name+"-lp.mp4").then(function(r){
+      if(!r.ok) throw new Error(r.status);
+      var rd = r.body.getReader();
+      return rd.read().then(function next(x){
+        if(x.done){ if(!asked) throw new Error("Bad clip"); return; }
+        if(file.have+x.value.length > file.bytes.length){ var big = new Uint8Array(Math.max(file.bytes.length*2, file.have+x.value.length)); big.set(file.bytes.subarray(0, file.have)); file.bytes = big; }
+        file.bytes.set(x.value, file.have); file.have += x.value.length;
+        return Promise.resolve(start()).then(function(){ return rd.read(); }).then(next);
+      });
+    }).catch(sheets);
+    return ready;
+  }
+  var frame = -1;
+  function tick(now){
+    raf = requestAnimationFrame(tick);
+    var dt = Math.min(.1,(now-last)/1000); last = now;
+    if(!src) return;
+    /* whole sixtieths keep a 30 fps clip evenly paced on 30 and 60 Hz screens */
+    var next = t + (!shown ? 0 : dt > .012 ? Math.round(dt*60)/60 : dt), want = Math.floor(next*FPS + .01);
+    if(want !== frame){
+      try{ if(!src.draw(want, dt)) return; }catch(e){ sheets(); return; }
+      frame = Math.floor(t*FPS+.01) > want ? 0 : want;
+      if(!shown){ shown = true; v.replaceWith(c); }
+    }
+    t = next;
+    if(v === bendV) drawPlot(t % src.len);
+  }
+  return {load:load, play:function(){ load(); if(!raf){ last = performance.now(); raf = requestAnimationFrame(tick); } }, pause:function(){ cancelAnimationFrame(raf); raf = 0; }};
+}
 if("IntersectionObserver" in window){
-  var vio = new IntersectionObserver(function(es){ es.forEach(function(e){ var v = e.target; if(e.isIntersecting && !RM){ var p = v.play(); if(p && p.catch) p.catch(function(){}); } else v.pause(); }); }, {threshold:.35});
-  $$("video[data-auto]").forEach(function(v){ vio.observe(v); });
+  var noPlay = false;
+  var clips = $$("video[data-auto]").map(function(v){
+    var on = false, fp = null, box = v.parentNode;
+    v.muted = true;
+    function player(){ return fp || (fp = framePlayer(v)); }
+    function go(){
+      if(!on) return;
+      if(noPlay) return player().play();
+      var p = v.play();
+      if(p && p.catch) p.catch(refused);
+    }
+    new IntersectionObserver(function(es){ on = es[es.length-1].isIntersecting; if(on) go(); else if(fp) fp.pause(); else v.pause(); }, {threshold:.35}).observe(box);
+    /* download the clip before it scrolls into view */
+    new IntersectionObserver(function(es, io){ if(!noPlay && es[es.length-1].isIntersecting){ v.preload = "auto"; io.disconnect(); } }, {rootMargin:"150% 0px"}).observe(box);
+    document.addEventListener("visibilitychange", function(){ if(!document.hidden) go(); });
+    window.addEventListener("pageshow", go);
+    return {v:v, go:go, on:function(){ return on; }, load:function(){ return player().load(); }};
+  });
+  /* the phone blocks videos: switch every clip to the page's own player and fetch them in order */
+  var refused = function(e){
+    if(e.name === "AbortError" || noPlay) return;
+    noPlay = true;
+    clips.forEach(function(c){ c.go(); });
+    clips.reduce(function(p, c){ return p.then(c.load); }, Promise.resolve());
+  };
+  /* find that out as soon as the first screen is ready, not when a clip is reached */
+  var face = $(".h-photo img"), probe = function(){
+    var c = clips[0]; if(!c || c.on()) return;
+    var p = c.v.play(); if(p && p.then) p.then(function(){ if(!c.on()){ c.v.pause(); c.v.currentTime = 0; } }, refused);
+  };
+  if(face.complete) probe(); else { face.addEventListener("load", probe); face.addEventListener("error", probe); }
 }
 
 /* ---------- run chart ---------- */
@@ -1188,7 +1322,7 @@ var RUNS = [{"v":0,"d":"Baseline simple pipe/channel","m":3.632,"x":10.76,"s":54
 /* ---------- image zoom ---------- */
 (function(){
   var dlg = $("#zoom"), zi = $("img",dlg); if(!dlg.showModal) return;
-  $$("[data-zoom]").forEach(function(b){ b.addEventListener("click",function(){ var i = $("img",b); zi.src = i.currentSrc || i.src; zi.alt = i.alt; dlg.showModal(); }); });
+  $$("[data-zoom]").forEach(function(b){ b.addEventListener("click",function(){ var i = $("img",b); zi.src = i.src; zi.alt = i.alt; dlg.showModal(); }); });
   zi.addEventListener("click",function(){ dlg.close(); });
   dlg.addEventListener("click",function(e){ if(e.target === dlg) dlg.close(); });
 })();
