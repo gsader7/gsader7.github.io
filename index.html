@@ -74,9 +74,6 @@ body.at-hero .brand{opacity:0;pointer-events:none}
 .nav a:hover,.nav a[aria-current="true"]{background-size:100% 2px;color:#fff}
 .nav a{white-space:nowrap}
 @media (max-width:900px){.nav a .lg{display:none}}
-@media (max-width:700px){.nav a[href="#leadership"]{display:none}}
-@media (max-width:380px){.nav{gap:10px!important}.nav a{font-size:.8rem!important}.brand{font-size:.85rem!important}}
-@media (max-width:560px){.nav a.opt{display:none}.nav{gap:13px}.nav a{font-size:.9rem}.brand{font-size:.95rem}}
 
 /* hero */
 .hero{padding-top:clamp(108px,14vh,152px);padding-bottom:clamp(36px,6vh,72px)}
@@ -244,7 +241,7 @@ dl{margin:0}
 .proof dd{margin:3px 0 0;font-size:.9rem;line-height:1.35;color:var(--steel);font-weight:520}
 @media (max-width:900px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))}.proof div:nth-child(3){padding-left:0;border-left:0}.proof div:nth-child(n+3){border-top:1px solid var(--line)}}
 @media (max-width:520px){.proof{grid-template-columns:1fr}.proof div + div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
-.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);padding-block:clamp(22px,3vw,38px);border-bottom:1px solid var(--line)}
+.strip{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:clamp(10px,1.4vw,18px);padding-block:clamp(22px,3vw,38px);border-bottom:1px solid var(--line)}
 .strip figure,.mini{margin:0}
 .strip figcaption,.mini figcaption{margin-top:8px}
 @media (max-width:900px){.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:18px}.strip figure{flex:0 0 min(58vw,260px);scroll-snap-align:start}}
@@ -409,8 +406,57 @@ table.res td.miss{color:var(--hot)}
   .views{position:static;padding:12px 12px 0;gap:6px}
   .views button{padding:7px 11px;font-size:.82rem}
 }
-@media (max-width:430px){.top .wrap{gap:10px}.nav{gap:11px}.nav a{font-size:.86rem}.brand{font-size:.9rem}}
-@media (max-width:350px){.top .wrap{gap:6px}.nav{gap:8px!important}.nav a{font-size:.72rem!important}.brand{font-size:.74rem!important}table.res{font-size:.76rem}table.res th,table.res td{padding-left:6px}table.res td{white-space:normal}}
+@media (max-width:350px){table.res{font-size:.76rem}table.res th,table.res td{padding-left:6px}table.res td{white-space:normal}}
+
+/* ---------- phones ---------- */
+.next img,.bar{display:none}
+.case{scroll-margin-top:240px}
+@media (max-width:700px){
+  html{scroll-padding-top:36px}
+  /* top bar: name and a Resume button that never leaves, with every section one tap away below */
+  .top.away{transform:none}
+  .top .wrap{display:block;height:auto}
+  .brand,body.at-hero .brand{display:inline-block;line-height:54px;font-size:1.12rem;opacity:1;pointer-events:auto}
+  .nav{height:42px;gap:0;justify-content:space-between;transition:height .25s ease;border-top:1px solid rgba(255,255,255,.16)}
+  .nav a{font-size:clamp(.74rem,3.75vw,.95rem);line-height:42px;padding:0;color:#fff;transition:opacity .2s,visibility .2s,background-size .3s}
+  .nav a[aria-current="true"]{background-size:100% 3px}
+  .nav a.cv{position:absolute;top:8px;right:var(--gut);height:38px;line-height:38px;padding:0 20px;border-radius:999px;background:#fff;color:var(--ink);font-size:.98rem;font-weight:700}
+  .nav a.cv:active{background:#DDE3FF}
+  .top.folded .nav{height:0;border-top-color:transparent}
+  .top.folded .nav a:not(.cv){opacity:0;visibility:hidden}
+  .bar{display:block;position:absolute;left:0;bottom:0;width:100%;height:3px;background:#7C94FF;transform:scaleX(0);transform-origin:0 50%}
+  .hero{padding-top:118px}
+  .case{padding-top:124px}
+  .sec{padding-block:44px}
+  /* one clear button per project, and figures as short rows */
+  .plate-media::after{display:none}
+  .plates{gap:60px}
+  .plate .figs{display:block;padding-top:0}
+  .plate .figs dt{order:0;margin:0;font-size:.9rem;font-stretch:100%}
+  .plate .figs div{max-width:none;display:grid;grid-template-columns:8.9rem minmax(0,1fr);gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
+  .plate .more{display:flex;justify-content:center;min-height:50px;font-size:1.02rem}
+  /* photos become a swipe row; the next one peeks in from the side */
+  .hs,.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1*var(--gut));padding-inline:var(--gut);scroll-padding-inline:var(--gut);scrollbar-width:none}
+  .hs::-webkit-scrollbar,.strip::-webkit-scrollbar{display:none}
+  .hs figure,.hs .big{display:block;flex:0 0 80%;scroll-snap-align:start}
+  .hs .shot img,.hs .big .shot img{aspect-ratio:4/3;height:auto;min-height:0}
+  .strip figure{flex-basis:66%}
+  /* additional projects open on tap */
+  .fold>div{position:relative;padding-right:46px;cursor:pointer}
+  .fold>div::after{content:"+";position:absolute;right:0;top:50%;width:32px;height:32px;margin-top:-16px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:1.25rem;line-height:1;font-weight:500}
+  .fold.open>div::after{content:"\2212";background:var(--ink);color:var(--paper)}
+  .fold:not(.open)>ul{display:none}
+  .fold.open>ul{margin-top:6px}
+  /* next project: a full card to tap */
+  .next{margin-block:40px 48px;padding:0 0 22px;border-radius:10px;overflow:hidden;background:var(--ink);color:var(--paper)}
+  .next img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--mist);margin-bottom:18px}
+  .next img.whole{object-fit:contain;background:#fff;padding:14px 18px}
+  .next span,.next strong{padding-inline:20px}
+  .next .note{color:rgba(255,255,255,.75)}
+  .next strong{font-size:1.6rem;line-height:1.1}
+  .next strong::after{content:"";display:inline-block;width:.42em;height:.42em;border-top:3px solid currentColor;border-right:3px solid currentColor;rotate:45deg;margin-left:.4em;vertical-align:.12em}
+  .next:hover strong{color:inherit;translate:none}
+}
 
 /* lightbox */
 dialog.zoom{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
@@ -440,9 +486,10 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
       <a href="#leadership" class="opt">Leadership</a>
       <a href="#about">Education<span class="lg"> and skills</span></a>
       <a href="#contact">Contact</a>
-      <a href="Ghady_Sader_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a class="cv" href="Ghady_Sader_Resume.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
   </div>
+  <div class="bar" aria-hidden="true"></div>
 </header>
 
 <main id="home">
@@ -618,8 +665,6 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
         </ul>
       </div>
       <div class="strip" aria-label="Photos from the VMT internship">
-        <figure><button class="shot photo tall" data-zoom><img src="media/vmt-tunnel.webp" srcset="media/vmt-tunnel-m.webp 1080w, media/vmt-tunnel.webp 1100w" sizes="(max-width:900px) 82vw, 60vw" alt="A person in a VMT jacket and hard hat walking through a narrow concrete tunnel lined with pipes and hoses" loading="lazy"></button><figcaption class="note">Inside a tunnel under construction, on a site visit</figcaption></figure>
-        <figure><button class="shot photo tall" data-zoom><img src="media/vmt-cabin.webp" srcset="media/vmt-cabin-m.webp 1080w, media/vmt-cabin.webp 1100w" sizes="(max-width:900px) 82vw, 60vw" alt="Control desk with rows of switches, pressure gauges and four screens showing machine data" loading="lazy"></button><figcaption class="note">Control cabin of a tunneling machine</figcaption></figure>
         <figure><button class="shot photo tall" data-zoom><img src="media/vmt-lab.webp" srcset="media/vmt-lab-m.webp 1080w, media/vmt-lab.webp 1100w" sizes="(max-width:900px) 82vw, 60vw" alt="A sensor on an optical table aimed at a dotted calibration board on a rail" loading="lazy"></button><figcaption class="note">Calibration lab for navigation sensors</figcaption></figure>
         <figure><button class="shot photo tall" data-zoom><img src="media/vmt-rig.webp" srcset="media/vmt-rig-m.webp 1080w, media/vmt-rig.webp 1100w" sizes="(max-width:900px) 82vw, 60vw" alt="A sensor on an aluminum frame facing coded markers across a concrete hall" loading="lazy"></button><figcaption class="note">Test setup with coded reference markers</figcaption></figure>
       </div>
@@ -698,7 +743,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
 
   <section class="contact" id="contact">
     <div class="wrap">
-      <h2>Looking for a summer 2027 internship.</h2>
+      <h2>Get in touch.</h2>
       <a class="mail" href="mailto:gsader@berkeley.edu" id="mail">gsader@berkeley.edu</a>
       <div class="cta">
         <button class="btn" type="button" id="copy">Copy email address</button>
@@ -779,7 +824,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
         </div>
       </div>
     </section>
-    <a class="next" href="#micro-car"><span class="note">Next project</span><strong>Off-road micro-car</strong></a>
+    <a class="next" href="#micro-car"><img class="whole" loading="lazy" src="media/car-hero.webp" alt=""><span class="note">Next project</span><strong>Off-road micro-car</strong></a>
   </div>
 </article>
 
@@ -825,7 +870,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
         <figure style="margin-top:26px;max-width:860px"><button class="shot wide" data-zoom><img src="media/bend-chart.webp" alt="Stress-strain curve rising to about 100 MPa and dropping at fracture" loading="lazy"></button><figcaption class="note">Stress against strain, as plotted by the machine</figcaption></figure>
       </div>
     </section>
-    <a class="next" href="#dump-truck"><span class="note">Next project</span><strong>Six-wheel RC dump truck</strong></a>
+    <a class="next" href="#dump-truck"><img loading="lazy" src="media/truck-final-m.webp" alt=""><span class="note">Next project</span><strong>Six-wheel RC dump truck</strong></a>
   </div>
 </article>
 
@@ -875,7 +920,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
       <h3>The beam was twisting</h3>
       <div class="body">
         <p>The nozzle hangs 115 mm below the X beam, so a sideways push at the nozzle twists the beam as well as bending it. The preliminary calculation counted only bending and predicted 7.2 µm. FEA in ANSYS gave 52.1 µm, and a hand calculation with torsion included showed twist was 92% of it.</p>
-        <p>A 20 × 20 × 2 mm square tube has the same outer size as the original extrusion, so nothing else had to change. It cut the beam's deflection by 53% and it weighs less: 0.10 kg against 0.13 kg. Drag the handle to compare.</p>
+        <p>A 20 × 20 × 2 mm square tube has the same outer size as the original extrusion, so nothing else had to change. It cut the beam's deflection by 53% and it is 23% lighter: 0.10 kg against 0.13 kg. Drag the handle to compare.</p>
         <div class="cmp" id="cmp">
           <img src="media/printer-fea-after.webp" alt="ANSYS deformation plot of the tube beam, 24.6 micrometres at the nozzle" loading="lazy">
           <img class="before" src="media/printer-fea-before.webp" alt="ANSYS deformation plot of the original extrusion beam, 52.1 micrometres at the nozzle" loading="lazy">
@@ -929,7 +974,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
         <p style="margin-top:20px">Belt stretch is now the largest part of the nozzle deflection, so that is the next thing to improve.</p>
       </div>
     </section>
-    <a class="next" href="#bending-tester"><span class="note">Next project</span><strong>3-point bending test machine</strong></a>
+    <a class="next" href="#bending-tester"><img loading="lazy" src="media/bend-poster.webp" alt=""><span class="note">Next project</span><strong>3-point bending test machine</strong></a>
   </div>
 </article>
 
@@ -968,7 +1013,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
         </div>
       </div>
     </section>
-    <a class="next" href="#corexy-printer"><span class="note">Next project</span><strong>CoreXY desktop 3D printer</strong></a>
+    <a class="next" href="#corexy-printer"><img loading="lazy" src="media/printer-card-m.webp" alt=""><span class="note">Next project</span><strong>CoreXY desktop 3D printer</strong></a>
   </div>
 </article>
 
@@ -1052,7 +1097,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
         <p>Reconciling two competing blueprints before the build caught 10 engineering issues on paper, so the final truck was built with no major redesigns.</p>
       </div>
     </section>
-    <a class="next" href="#fea-pipe"><span class="note">Next project</span><strong>FEA-optimized steel pipe</strong></a>
+    <a class="next" href="#fea-pipe"><img class="whole" loading="lazy" src="media/pipe-stress.webp" alt=""><span class="note">Next project</span><strong>FEA-optimized steel pipe</strong></a>
   </div>
 </article>
 
@@ -1066,19 +1111,22 @@ var $ = function(s,r){return (r||document).querySelector(s)}, $$ = function(s,r)
 var home = $("#home"), cases = $$("[data-case]"), ids = cases.map(function(c){return c.id});
 
 /* ---------- routing between the home page and case studies ---------- */
-var homeY = 0, current = null;
+var homeY = 0, homeHash = "", linked = false, current = null;
 function apply(h){
   var isCase = ids.indexOf(h) > -1;
   cases.forEach(function(c){ c.hidden = c.id !== h; });
   if(isCase) $$("#"+h+" video[data-poster]").forEach(function(v){ v.poster = v.dataset.poster; v.removeAttribute("data-poster"); v.preload = "metadata"; });
   home.hidden = isCase;
   $$(".nav a").forEach(function(a){ a.removeAttribute("aria-current"); });
-  if(isCase){ window.scrollTo(0,0); $(".nav a[href='#work']").setAttribute("aria-current","true"); }
+  if(isCase){ window.scrollTo({top:0,behavior:"instant"}); $(".nav a[href='#work']").setAttribute("aria-current","true"); }
   else {
     var el = h && h !== "home" ? document.getElementById(h) : null;
-    if(el){ el.scrollIntoView(); } else { window.scrollTo(0, 0); }
+    /* the back button returns to the same spot on the home page */
+    if(current && !linked && h === homeHash) window.scrollTo({top:homeY,behavior:"instant"});
+    else if(el) el.scrollIntoView({behavior:current ? "instant" : "auto"});
+    else window.scrollTo({top:0,behavior:current ? "instant" : "auto"});
   }
-  current = isCase ? h : null;
+  current = isCase ? h : null; linked = false;
   document.title = isCase ? $("#"+h+" .case-title").textContent + " | Ghady Sader" : "Ghady Sader, Mechanical Engineering";
   measure();
 }
@@ -1097,16 +1145,32 @@ function route(fromEl){
   } else apply(h);
 }
 var pendingFrom = null;
+document.addEventListener("click", function(e){
+  var a = e.target.closest && e.target.closest("a[href^='#']"); if(!a || a.getAttribute("href") === location.hash) return;
+  linked = true;
+  if(!current){ homeY = scrollY; homeHash = location.hash.slice(1); }
+}, true);
 $$("[data-go]").forEach(function(a){ a.addEventListener("click", function(){ pendingFrom = a.querySelector("img"); }); });
 window.addEventListener("hashchange", function(){ var f = pendingFrom; pendingFrom = null; route(f); });
 
 /* ---------- header ---------- */
-var top = $("#top"), lastY = 0;
+var top = $("#top"), bar = $(".bar"), lastY = 0;
+/* mark the section being read */
+var links = $$(".nav a[href^='#']").map(function(a){ return {a:a, sec:$(a.getAttribute("href"))}; });
+function spy(){
+  var now = null, end = scrollY+innerHeight > document.documentElement.scrollHeight-4;
+  links.forEach(function(l){ if(l.sec.getBoundingClientRect().top < innerHeight*.4) now = l; });
+  if(end) now = links[links.length-1];
+  links.forEach(function(l){ if(l === now) l.a.setAttribute("aria-current","true"); else l.a.removeAttribute("aria-current"); });
+}
 window.addEventListener("scroll", function(){
   var y = window.scrollY;
   top.classList.toggle("scrolled", y > 24);
-  top.classList.toggle("away", y > 320 && y > lastY + 4);
-  if(y < lastY - 4) top.classList.remove("away");
+  /* laptops hide the bar while scrolling down; phones only fold the section links away */
+  if(y > 320 && y > lastY + 4) top.classList.add("away","folded");
+  else if(y < lastY - 4 || y <= 320) top.classList.remove("away","folded");
+  bar.style.transform = "scaleX("+Math.min(1, y/Math.max(1, document.documentElement.scrollHeight-innerHeight))+")";
+  if(!home.hidden) spy();
   lastY = y;
 }, {passive:true});
 
@@ -1348,6 +1412,29 @@ var RUNS = [{"v":0,"d":"Baseline simple pipe/channel","m":3.632,"x":10.76,"s":54
     var fail = function(){ var r = document.createRange(); r.selectNodeContents($("#mail")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Address selected, press Ctrl+C"; };
     try{ navigator.clipboard.writeText(addr).then(done,fail); }catch(e){ fail(); }
   });
+})();
+
+/* ---------- swipe rows: load every photo just before the row is reached ---------- */
+if("IntersectionObserver" in window) $$(".hs,.strip").forEach(function(row){
+  new IntersectionObserver(function(es, io){ if(es[es.length-1].isIntersecting){ $$("img",row).forEach(function(i){ i.loading = "eager"; }); io.disconnect(); } }, {rootMargin:"100% 0px"}).observe(row);
+});
+
+/* ---------- phones: additional projects open on tap ---------- */
+(function(){
+  var small = matchMedia("(max-width:700px)");
+  var rows = $$(".others .row").map(function(row){
+    var head = row.firstElementChild;
+    function flip(){ if(small.matches) head.setAttribute("aria-expanded", row.classList.toggle("open")); }
+    row.classList.add("fold");
+    head.addEventListener("click", flip);
+    head.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); flip(); } });
+    return {row:row, head:head};
+  });
+  function sync(){ rows.forEach(function(r){
+    if(small.matches){ r.head.setAttribute("role","button"); r.head.tabIndex = 0; r.head.setAttribute("aria-expanded", r.row.classList.contains("open")); }
+    else ["role","tabindex","aria-expanded"].forEach(function(n){ r.head.removeAttribute(n); });
+  }); }
+  sync(); small.addEventListener("change", sync);
 })();
 
 /* ---------- project switcher on every case study ---------- */
