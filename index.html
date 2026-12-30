@@ -400,6 +400,18 @@ table.res td.miss{color:var(--hot)}
 .views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .stage img.swap{transition:opacity .28s}
 
+/* phones: whole tables without sideways scrolling, view buttons above the model, name on one line */
+.brand{white-space:nowrap}
+@media (max-width:600px){
+  table.res{font-size:.88rem}
+  table.res th,table.res td{padding:11px 0 11px 10px}
+  table.res th:first-child,table.res td:first-child{white-space:normal;padding-left:0}
+  .views{position:static;padding:12px 12px 0;gap:6px}
+  .views button{padding:7px 11px;font-size:.82rem}
+}
+@media (max-width:430px){.top .wrap{gap:10px}.nav{gap:11px}.nav a{font-size:.86rem}.brand{font-size:.9rem}}
+@media (max-width:350px){.top .wrap{gap:6px}.nav{gap:8px!important}.nav a{font-size:.72rem!important}.brand{font-size:.74rem!important}table.res{font-size:.76rem}table.res th,table.res td{padding-left:6px}table.res td{white-space:normal}}
+
 /* lightbox */
 dialog.zoom{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
 dialog.zoom::backdrop{background:rgba(16,20,28,.88)}
@@ -728,7 +740,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
         <div class="chart" id="runchart">
           <svg viewBox="0 0 920 430" role="img" aria-label="Competition score for each of the 49 scored design versions, falling from 10.17 to 5.18" tabindex="0"></svg>
           <div class="runcard" id="runcard" aria-live="polite"></div>
-          <p class="note" style="margin-top:10px">Filled points lowered the best score and were kept. Hollow points were rejected. Use the arrow keys to step through versions.</p>
+          <p class="note" style="margin-top:10px">Filled points lowered the best score and were kept. Hollow points were rejected. Tap or drag along the chart, or use the arrow keys, to step through versions.</p>
         </div>
       </div>
     </section>
@@ -835,7 +847,7 @@ dialog.zoom button{font:inherit;font-weight:620;color:#fff;background:transparen
       <div class="body">
         <p>We designed and built the printer's complete mechanical hardware. Motors and electronics were not included.</p>
         <p><b>My role.</b> I did most of the design and the build, from choosing the CoreXY layout to the CAD, the analysis and the assembly. When ANSYS showed that the X beam was twisting, I redesigned it and cut its deflection by 53%.</p>
-        <div class="grid2" style="margin-top:6px">
+        <div class="grid2">
           <figure><button class="shot photo" data-zoom><img style="aspect-ratio:4/5" src="media/printer-final.webp" srcset="media/printer-final-m.webp 1080w, media/printer-final.webp 1440w" sizes="(max-width:900px) 82vw, 60vw" alt="Front view of the finished printer" loading="lazy"></button><figcaption class="note">Front: gantry on top, bed on three lead screws, crank below</figcaption></figure>
           <figure><button class="shot photo" data-zoom><img style="aspect-ratio:4/5" src="media/printer-final-34.webp" srcset="media/printer-final-34-m.webp 1080w, media/printer-final-34.webp 1440w" sizes="(max-width:900px) 82vw, 60vw" alt="Three-quarter view of the finished printer" loading="lazy"></button><figcaption class="note">Three-quarter view</figcaption></figure>
         </div>
@@ -1174,7 +1186,8 @@ function framePlayer(v){
       while(queue.length && Math.round(queue[0].timestamp*FPS/1e6) <= want){ if(hit) hit.close(); hit = queue.shift(); }
       if(!hit){ if(fed > want+3) waited += dt; return false; }
       waited = 0;
-      if(c.width !== hit.displayWidth){ c.width = hit.displayWidth; c.height = hit.displayHeight; }
+      /* check width and height: a new canvas is 300 by 150, so a 300 px wide clip would pass on width alone */
+      if(c.width !== clip.config.codedWidth || c.height !== clip.config.codedHeight){ c.width = clip.config.codedWidth; c.height = clip.config.codedHeight; }
       g.drawImage(hit,0,0,c.width,c.height); hit.close();
       return true;
     }};
@@ -1202,7 +1215,7 @@ function framePlayer(v){
       asked = true;
       return VideoDecoder.isConfigSupported(clip.config).then(function(s){ if(!s.supported) throw new Error("Unsupported"); src = decoded(clip, file); });
     }
-    ready = fetch("media/"+name+"-lp.mp4").then(function(r){
+    ready = fetch("media/"+name+"-lp.mp4?v=2").then(function(r){
       if(!r.ok) throw new Error(r.status);
       var rd = r.body.getReader();
       return rd.read().then(function next(x){
